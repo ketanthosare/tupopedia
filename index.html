@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tupopedia — तुपोपीडिया</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- LOGIN OVERLAY -->
+  <div id="login-screen" class="login-screen">
+    <div class="login-card">
+      <div class="login-brand">
+        <span>🍯 तुपोपीडिया / Tupopedia</span>
+        <p id="login-subtitle">गावाकडची अस्सल चव व हस्तनिर्मित बाजार</p>
+      </div>
+
+      <div class="login-lang-row">
+        <label for="login-lang-select" id="lbl-login-lang">भाषा / Language:</label>
+        <select id="login-lang-select">
+          <option value="Marathi">मराठी</option>
+          <option value="English">English</option>
+          <option value="Hindi">हिन्दी</option>
+        </select>
+      </div>
+
+      <form id="login-form" class="form-stack">
+        <input type="text" id="login-name" value="Ketan Shivaji Thosare" required />
+        <input type="tel" id="login-phone" value="+91 7058217561" required />
+        <input type="text" id="login-village" value="Yelpani, Shrigonda, Ahilyanagar" required />
+        <select id="login-role">
+          <option value="Buyer & Maker">Buyer & Maker (खरेदीदार व उत्पादक)</option>
+          <option value="Buyer">Buyer (खरेदीदार)</option>
+          <option value="Seller">Seller / Karagir (विक्रेता / कारागीर)</option>
+        </select>
+        <button type="submit" class="btn-primary" id="btn-login-submit">Login & Enter</button>
+        <button type="button" class="btn-secondary" id="btn-login-guest">Continue as Guest</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span id="app-title">🍯 तुपोपीडिया</span>
+        <small id="app-tagline">गावाकडची अस्सल चव, हस्तनिर्मित उत्पादने आणि सुरक्षित पेमेंट!</small>
+      </div>
+      <div class="top-actions">
+        <select id="lang-select" aria-label="Language">
+          <option value="Marathi">मराठी</option>
+          <option value="English">English</option>
+          <option value="Hindi">हिन्दी</option>
+        </select>
+        <button class="btn-outline-light" id="open-profile-btn">👤 <span id="user-badge">Login</span></button>
+        <button class="btn-outline-light" id="open-add-product-btn">+ Sell / Add</button>
+        <button class="btn-outline-light" id="open-orders-btn">📦 <span id="lbl-orders">Orders</span> (<span id="orders-count">0</span>)</button>
+        <button class="btn-cart" id="open-cart-btn">🛒 <span id="lbl-cart">Cart</span> (<span id="cart-count">0</span>)</button>
+      </div>
+    </header>
+
+    <nav class="subnav">
+      <button class="nav-tab active" data-tab="home-tab" id="tab-home">होम</button>
+      <button class="nav-tab" data-tab="reels-tab" id="tab-reels">🎬 Reels</button>
+      <button class="nav-tab" data-tab="chats-tab" id="tab-chats">चॅट्स व संपर्क</button>
+      <button class="nav-tab" data-tab="groups-tab" id="tab-groups">ग्रुप्स</button>
+      <button class="nav-tab" data-tab="contact-tab" id="tab-contact">संपर्क</button>
+    </nav>
+
+    <!-- HOME CATALOG TAB -->
+    <main id="home-tab" class="tab-panel active">
+      <div class="controls-bar">
+        <input type="text" id="search-input" />
+        <div id="category-chips" class="chips-row"></div>
+      </div>
+      <div id="products-grid" class="products-grid"></div>
+    </main>
+
+    <!-- INSTAGRAM STYLE PRODUCT REELS TAB -->
+    <section id="reels-tab" class="tab-panel">
+      <div class="section-header">
+        <h2 id="reels-heading">🎬 Product Reels</h2>
+        <button class="btn-primary" id="reels-add-btn">+ Add Product & Reel</button>
+      </div>
+      <div id="reels-feed" class="reels-feed"></div>
+    </section>
+
+    <!-- CHATS & MULTIPLE CONTACTS TAB -->
+    <section id="chats-tab" class="tab-panel">
+      <div class="section-header">
+        <h2 id="chats-heading">💬 Contacts & Live Chat</h2>
+        <button class="btn-primary" id="add-contact-btn">+ Add Contact</button>
+      </div>
+      <div class="chat-layout">
+        <div id="contacts-list" class="contacts-list"></div>
+        <div class="chat-box">
+          <div id="chat-header" class="chat-header"></div>
+          <div id="chat-messages" class="chat-messages"></div>
+          <form id="chat-form" class="chat-form">
+            <input type="text" id="chat-input" required />
+            <button type="submit" class="btn-primary" id="btn-chat-send">Send</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHATSAPP / INSTAGRAM STYLE GROUP CHAT PORTAL TAB -->
+    <section id="groups-tab" class="tab-panel">
+      <div class="section-header">
+        <h2 id="groups-heading">👥 Group Chat Portal</h2>
+        <button class="btn-primary" id="create-group-btn">+ Create Group</button>
+      </div>
+      <div class="chat-layout">
+        <div id="groups-list" class="contacts-list"></div>
+        <div class="chat-box">
+          <div id="group-chat-header" class="chat-header"></div>
+          <div id="group-chat-messages" class="chat-messages"></div>
+          <form id="group-chat-form" class="chat-form">
+            <input type="text" id="group-chat-input" required />
+            <button type="submit" class="btn-primary" id="btn-group-send">Send</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SUPPORT TAB (DIRECT PHONE & WHATSAPP) -->
+    <section id="contact-tab" class="tab-panel">
+      <div class="section-header">
+        <h2 id="support-heading">📞 Direct Phone & WhatsApp Support</h2>
+      </div>
+      <div id="support-grid" class="support-grid"></div>
+    </section>
+  </div>
+
+  <!-- MODAL OVERLAY -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modal-title">Modal</h3>
+        <button id="modal-close" class="close-btn">✕</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- PRINTABLE PDF INVOICE AREA -->
+  <div id="pdf-bill-print-area" class="pdf-bill-print-area"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
